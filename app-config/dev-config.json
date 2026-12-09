@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-21T22:40:00Z",
+  "updatedAt": "2026-12-10T00:00:00Z",
 
   "apps": {
     "dualplay": {
@@ -205,6 +205,149 @@
       "priority": 10,
       "startAt": "2026-09-20T00:00:00Z",
       "expireAt": "2027-03-31T00:00:00Z"
+    }
+  ],
+
+  "community": {
+    "dualplay": {
+      "enabled": true,
+      "submitEmail": "hello@munna.dev",
+      "emailSubject": "My Dual Play video",
+      "emailBody": "Hi! Here is my Dual Play match video:\n\nLink: \nCountry: \nName / handle to credit: \n\nI'm happy for it to be featured in the Dual Play app.",
+      "hashtags": ["#Dual_Play"],
+      "mentions": ["@munna.dev.bd on Facebook", "@games-munna-dev on YouTube"],
+      "ctaTitle": "Get featured in Dual Play!",
+      "ctaBody": "Record a match with a friend, post it on YouTube, Facebook or Instagram with #DualPlay, then email us the link. The best clips are featured right here.",
+      "regionMode": "combined"
+    }
+  },
+  "communityVideos": [
+    {
+      "id": "yt-trailer-global-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["*"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/watch?v=ouaM_kwDQvI",
+      "orientation": "landscape",
+      "title": "Tic Tac Toe, Ludo, Memory Match + more — Dual Play",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 10,
+      "startAt": "2026-12-09T00:00:00Z",
+      "expireAt": "2027-01-31T23:59:59Z"
+    },
+    {
+      "id": "yt-carrom-showdown-bd-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["BD"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/shorts/n-qOvfs6vcY",
+      "orientation": "portrait",
+      "title": "Carrom Showdown — 2 Players, 1 Phone!",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 20,
+      "startAt": "2026-12-09T00:00:00Z",
+      "expireAt": "2027-01-15T00:00:00Z"
+    },
+    {
+      "id": "yt-tictactoe-bot-in-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["IN"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/shorts/8zOVz6qZ1Ag",
+      "orientation": "portrait",
+      "title": "I Picked 💘… Then the Bot Got Crushed | Tic-Tac-Toe",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 15,
+      "startAt": "2026-12-09T00:00:00Z",
+      "expireAt": "2027-01-15T00:00:00Z"
+    },
+    {
+      "id": "yt-gameplay-bd-in-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["BD", "IN"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/shorts/XScKKSszARE",
+      "orientation": "portrait",
+      "title": "Dual Play gameplay — offline games",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 5,
+      "startAt": "2026-12-09T00:00:00Z",
+      "expireAt": "2027-01-15T00:00:00Z"
+    },
+    {
+      "id": "yt-scheduled-start-test-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["*"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/shorts/YDaxGlDB500",
+      "orientation": "portrait",
+      "title": "Dual Play: Offline Games (scheduled start test)",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 8,
+      "startAt": "2026-12-10T06:00:00Z",
+      "expireAt": "2026-12-31T23:59:59Z"
+    },
+    {
+      "id": "yt-short-window-test-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["*"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/shorts/Uq0dh91IlHY",
+      "orientation": "portrait",
+      "title": "Dual Play: Offline Games (ends 10 Dec 18:00 UTC)",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 7,
+      "startAt": "2026-12-09T20:00:00Z",
+      "expireAt": "2026-12-10T18:00:00Z"
+    },
+    {
+      "id": "yt-expired-test-2026-12",
+      "enabled": true,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["*"],
+      "provider": "youtube",
+      "embedUrl": "https://www.youtube.com/shorts/GDAKWGXhTa4",
+      "orientation": "portrait",
+      "title": "Dual Play: Offline Games (expired — must never show)",
+      "creatorName": "Games. Munna. dev",
+      "creatorHandle": "@games-munna-dev",
+      "priority": 30,
+      "startAt": "2026-12-01T00:00:00Z",
+      "expireAt": "2026-12-09T00:00:00Z"
+    },
+    {
+      "id": "template-facebook-replace-me",
+      "enabled": false,
+      "audience": ["dualplay"],
+      "platform": "all",
+      "regions": ["BD"],
+      "provider": "facebook",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FPAGE%2Fvideos%2FVIDEO_ID%2F",
+      "orientation": "landscape",
+      "title": "Template: paste a public Facebook video link, then set enabled: true",
+      "thumbnailUrl": "https://games.munna.dev/app-config/img/community-example.jpg",
+      "priority": 0,
+      "startAt": "2026-12-09T00:00:00Z",
+      "expireAt": "2027-01-31T23:59:59Z"
     }
   ]
 }
