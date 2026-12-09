@@ -392,6 +392,7 @@
       "embedUrl": "https://www.instagram.com/reel/DLd40uxPrlA/?utm_source=ig_embed&amp;utm_campaign=loading",
       "orientation": "portrait",
       "title": "Template: paste a public Instagram reel link, then set enabled: true",
+      "thumbnailUrl": "https://games.munna.dev/dual-play/assets/og-cover.png",
       "priority": 3,
       "startAt": "2026-12-09T00:00:00Z",
       "expireAt": "2027-01-31T23:59:59Z"
