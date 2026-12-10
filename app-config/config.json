@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-21T22:40:00Z",
+  "updatedAt": "2026-12-10T00:00:00Z",
 
   "apps": {
     "dualplay": {
       "androidAppId": "dev.munna.games.dualplay",
       "iosAppId": "dev.munna.games.dualplay",
       "minSupportedBuildNumber": 11,
-      "latestBuildNumber": 19,
+      "latestBuildNumber": 20,
       "versions": {
         "1": "0.1.0",
         "3": "1.0.0",
@@ -25,7 +25,8 @@
         "15": "1.7.3",
         "16": "1.8.0",
         "17": "1.9.0",
-        "19": "1.9.1"
+        "19": "1.9.1",
+        "20": "2.0.0"
       },
       "forceUpdate": false,
       "androidUpdateUrl": "https://play.google.com/store/apps/details?id=dev.munna.games.dualplay",
@@ -154,5 +155,20 @@
       "startAt": "2026-09-20T00:00:00Z",
       "expireAt": "2027-03-31T00:00:00Z"
     }
-  ]
+  ],
+
+  "community": {
+    "dualplay": {
+      "enabled": true,
+      "submitEmail": "hello@munna.dev",
+      "emailSubject": "Dual Play Community – Video Submission",
+      "emailBody": "Hello Dual Play team,\n\nI would like to submit my gameplay video to be featured in the Dual Play Community section.\n\nVIDEO DETAILS\n• Video link: [paste your YouTube / Facebook / Instagram link here]\n• Game played: [e.g. Ludo, Carrom, Tic Tac Toe]\n• Video length: [e.g. 45 seconds]\n• Country: [your country]\n\nCREDIT\n• Name to show in the app: [your name or nickname]\n• Social handle (optional): [@yourhandle]\n\nCHECKLIST\n✔ The video is public and embedding is allowed\n✔ It shows a Dual Play match I recorded myself\n✔ It is tagged with {hashtag}\n✔ It contains no offensive language or unlicensed music\n\nPERMISSION\nI confirm that I own this video (or have permission from everyone who appears in it), and I allow Dual Play to feature it inside the app. I understand I can ask for it to be removed at any time by replying to this email.\n\nThank you,\n[Your name]",
+      "hashtags": ["#Dual_Play"],
+      "mentions": ["@munna.dev.bd on Facebook", "@games-munna-dev on YouTube"],
+      "ctaTitle": "Get featured in Dual Play!",
+      "ctaBody": "Post your match with #Dual_Play, email us the link and get featured right here.",
+      "regionMode": "combined"
+    }
+  },
+  "communityVideos": []
 }
