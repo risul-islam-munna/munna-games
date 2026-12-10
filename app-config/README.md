@@ -239,6 +239,130 @@ correctly); they attach files and send it themselves. `to` must be a single
 plain address or the button is hidden. If no email app opens, the app shows the
 address, subject and message with copy buttons. Never prefill consent.
 
+## Community — featured player videos (Dual Play)
+
+The **Community** icon (a play-screen icon just left of the Announcements
+megaphone on the Dual Play home header) opens a page that:
+
+1. invites players to record a match, post it with the hashtag / tags below,
+   and email the link to `submitEmail`;
+2. lists the featured videos for the player's country. Tapping one plays it
+   **inside the app** — YouTube, Facebook and Instagram embeds run in a locked
+   in-app player that never opens a browser or the YouTube / Facebook /
+   Instagram apps ("Watch on YouTube"-style links are blocked).
+
+The icon is hidden while `enabled` is `false`, or while there are no videos
+*and* no valid `submitEmail`. New videos put a small dot on the icon until the
+player opens the page. Needs the first Dual Play release after 1.9.1 (older builds ignore these
+keys).
+
+### `community` — section settings, keyed by app key
+
+```json
+"community": {
+  "dualplay": {
+    "enabled": true,
+    "submitEmail": "hello@munna.dev",
+    "emailSubject": "My Dual Play video",
+    "emailBody": "Hi! Here is my Dual Play match video:\n\nLink: ",
+    "hashtags": ["#DualPlay"],
+    "mentions": ["@munna.dev.bd on Facebook"],
+    "ctaTitle": "Get featured in Dual Play!",
+    "ctaBody": "Record a match, post it with #DualPlay and email us the link.",
+    "regionMode": "combined"
+  }
+}
+```
+
+| field | default | meaning |
+|---|---|---|
+| `enabled` | `true` (when the block exists) | `false` hides the whole section. No `community.dualplay` block at all = hidden |
+| `submitEmail` | — | address the **Email us your video** button opens (prefilled with `emailSubject` / `emailBody`), also copyable. An invalid address is dropped |
+| `hashtags` / `mentions` | `[]` | shown as tap-to-copy chips |
+| `ctaTitle` / `ctaBody` | built-in English text | the invite card's text |
+| `regionMode` | `"combined"` | `"combined"`: a country sees its own videos **and** the global (`"*"`) ones. `"exclusive"`: where at least one video targets the player's country, global videos are hidden there (other countries still see the global list) |
+
+### `communityVideos` — a flat list, targeted like announcements
+
+```json
+"communityVideos": [
+  {
+    "id": "yt-rahim-ludo-2026-12",
+    "enabled": true,
+    "audience": ["dualplay"],
+    "platform": "all",
+    "regions": ["BD", "IN"],
+    "provider": "youtube",
+    "embedUrl": "https://www.youtube.com/embed/VIDEO_ID",
+    "orientation": "landscape",
+    "title": "Epic Ludo comeback",
+    "creatorName": "Rahim",
+    "creatorHandle": "@rahim_games",
+    "thumbnailUrl": "https://games.munna.dev/app-config/img/rahim.jpg",
+    "priority": 10,
+    "startAt": "2026-12-15T00:00:00Z",
+    "expireAt": "2027-03-01T00:00:00Z"
+  }
+]
+```
+
+| field | default | meaning |
+|---|---|---|
+| `id` | — (required) | stable id; "new" dot tracking is per id, per device |
+| `enabled` | `true` | `false` keeps it in the file but out of the app |
+| `provider` | inferred from the URL | `"youtube"`, `"facebook"` or `"instagram"` (also `yt` / `fb` / `ig`). Must match the URL's host, or the video is skipped |
+| `embedUrl` | — (required) | the video link — see the accepted forms below |
+| `orientation` | `"landscape"` | `"portrait"` for Shorts / Reels (player is sized 9:16) |
+| `title`, `creatorName`, `creatorHandle` | — | card text; creator is credited under the player |
+| `thumbnailUrl` | YouTube: automatic | https image for the card. **Set it for Facebook / Instagram** (put the file in `img/`), otherwise the card shows a coloured placeholder |
+| `audience` / `platform` / `regions` | `["*"]` / `"all"` / `["*"]` | exactly as for announcements. `regions: ["*"]` = every country (a global video) |
+| `priority` | `0` | higher first; ties → newest `startAt` first |
+| `startAt` / `expireAt` | — | UTC ISO-8601 window; checked live on the device |
+
+**Accepted `embedUrl` forms** (the app normalises them; any other host is refused):
+
+| provider | paste any of |
+|---|---|
+| YouTube | `youtube.com/embed/ID`, `youtube-nocookie.com/embed/ID`, `youtu.be/ID`, `youtube.com/watch?v=ID`, `youtube.com/shorts/ID` |
+| Facebook | `facebook.com/plugins/video.php?href=…` (the "Embed" code's `src`), or the plain video / reel link (`facebook.com/…/videos/…`, `facebook.com/reel/…`, `fb.watch/…`) |
+| Instagram | `instagram.com/reel/CODE/`, `instagram.com/p/CODE/` (with or without `/embed/`) |
+
+**Before featuring a video, check:**
+
+- it is **public** and the creator allows embedding (YouTube: *Allow embedding*;
+  Facebook: public post). Otherwise the in-app player shows an error;
+- **Instagram** embeds are the least reliable: Instagram sometimes shows only a
+  preview card instead of playing inline. The in-app lock still keeps the
+  player in the app, but prefer YouTube / Facebook links for important clips;
+- you have the creator's permission (the submission email says they agree to
+  be featured) — remove an entry as soon as a creator asks.
+
+Debug builds read `dev-config.json`, which carries a real test set (all UTC
+times, `Z`). From the `@games-munna-dev` YouTube channel (all embeddable): **global**
+trailer (landscape), "Who will win?" and "Offline Games" Shorts; a
+Bangladesh-only, an India-only and a Bangladesh + India Short; one that starts
+at `2026-12-10T06:00:00Z`, one that ends at `2026-12-10T18:00:00Z` and one
+already expired (must never show). Plus a **global Facebook** test, Facebook's
+own public sample video (`facebook.com/facebook/videos/10153231379946729/`,
+the one Facebook's embed docs use), and a disabled **Instagram** template.
+Paste a public reel link and set `enabled: true` to test Instagram.
+
+**Email template.** `emailSubject` / `emailBody` hold the full ready-to-fill
+submission email; `{hashtag}` is replaced with the first hashtag. Leave them
+out and the app uses its own built-in copy of the same template.
+
+**How the region is found.** The app uses the country of the phone's
+**timezone** first (`Asia/Dhaka` → `BD`), because it follows where the phone
+is. Only if the timezone names no country (`UTC`, `Etc/GMT+6`) does it use the
+country part of the language setting (`en_BD` → `BD`). Language alone is
+unreliable: many players in Bangladesh use "English (United States)", which
+reports `US`. This applies to announcements too.
+
+**Devices with no region.** If neither gives a country, the app treats the
+region as unknown and shows **only global (`"*"`) videos**; country-only
+videos are skipped. Always keep at least one global video live, or such
+players will see just the invite card.
+
 ## How the player sees announcements
 
 **Nothing interrupts the app.** There is no launch modal. Announcements live in
